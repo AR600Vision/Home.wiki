@@ -10,37 +10,8 @@
 После установки ROS для корректной работы его надо настроить: [Настройка окружения ROS](https://github.com/AR600Vision/robot_vision_home/wiki/Настройка-окружения-ROS)
 
 
-## Пакеты
-Все пакеты устанавливаются через `sudo apt-get install ros-indigo-<package>`
-
-### RTAB-Map
-`ros-indigo-rtabmap-ros`
-
-**ВНИМАНИЕ!** Есть пакет `ros-indigo-rtabmap` - это неправильный пакет
-
-### Openni, kinect
-Как я понял, rtabmap сам их не ставит. Надо руками. Плюс драйвер.
-
-Ссылки
- - http://answers.ros.org/question/207642/freenect_launch-with-kinect/
- - http://blog.justsophie.com/installing-kinect-nite-drivers-on-ubuntu-14-04-and-ros-indigo/
-
-Пакеты:
-	- ros-indigo-openni-camera
-	- ros-indigo-openni-launch
-
-После этого можно запустить: `roslaunch openni_launch openni.launch`,но он не найдет камеру.
-Для этого нужно поставить драйвер.
-
-Драйверы:
-```
-$ git clone https://github.com/avin2/SensorKinect
-$ cd Bin
-$ tar xjf SensorKinect093-Bin-Linux-***.tar.bz2
-$ cd Sensor-Bin-Linux-***
-$ sudo ./install.sh
-```
-После этого запуск успешен
+## Установка пакетов
+После настройки надо поставить требуемые пакеты: [Установка требуемых пакетов](https://github.com/AR600Vision/robot_vision_home/wiki/Установка-требуемых-пакетов)
 
 ## Запуск
 ### RTAB-Map
