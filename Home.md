@@ -6,26 +6,9 @@
 
 [Официальный гайд по установке](http://wiki.ros.org/indigo/Installation/Ubuntu)
 
-## Настройка ROS и Catkin
-[Гайд](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)
+## Настройка
+После установки ROS для корректной работы его надо настроить: [Настройка окружения ROS](https://github.com/AR600Vision/robot_vision_home/wiki/Настройка-окружения-ROS)
 
-1. Создать папку `~/ros_workspace`
-2. Создать в ней папку `src`
-3. `catkin_init_workspace`
-4. Вернуться вверх
-5. `catkin_make`
-6. Добавить в `bashrc` `source devel/setup.bash`
-
-Для выполнения этих действий есть [bash-скрипт](setup_ros.bash), но я его не тестировал.
-
-После настройки:
-```
-$ echo $ROS_PACKAGE_PATH
-```
-Должен быть примерно такой вывод:
-```
-/home/garrus/ros_workspace/src:/opt/ros/indigo/share:/opt/ros/indigo/stacks
-```
 
 ## Пакеты
 Все пакеты устанавливаются через `sudo apt-get install ros-indigo-<package>`
