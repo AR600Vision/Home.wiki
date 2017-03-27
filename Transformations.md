@@ -38,22 +38,33 @@ the current estimate of the robot's pose within the odometry frame.
 Далее rtabmap, изпользуя одну из нод visual odometry должна начать выдавать odom > base_link вместо odom > camera_link
 Для этого вероятно необходимо поработать над этим [rgbd_mapping.launch](https://github.com/introlab/rtabmap_ros/blob/master/launch/rgbd_mapping.launch) файлом, т.к. он почему - то не дает образоваться этой связи, хоть и запускает visual odometry. Вероятно это сделано потому, что это пример для hand-held kinect mapping, где не предпологалось существования мобильной платформы.
 
+##### rgbd_odometry
 Удалось запустить Node rgbd_odometry отдельно. В этом случае, результат соответствовал ожиданиям (visual odometry выдавал трансформацию odom > base_link)
 
 Скрипты можно найти в репозитории в папке Transformations  
 Результаты эксперимента можно увидеть здесь: [camera_link > base_link](https://youtu.be/zSKOTVUtH_k)
 
+##### rgbd_mapping
+Удалось запустить rtabmap SLAM с исправленной версией rgbd_mapping.launch файла.
+Для этого потребовалось:
+* Запустить static_tf_publisher (base_link > camera_link)
+* Запустить Visual Odometry, которая работала с base_link.
+* Запустить SLAM с frame_id (с.к.) камеры (camera_link)
+См. launch файл репозитория rgbd_mapping_with_offset.launch
+
+**Нужны тесты**
+
 ### ~initial_pose
-2) У смесейства Node visual odometry есть параметр (initialpose)
+2) У семейства Node visual odometry есть параметр (initialpose)
 
 > ~initial_pose (string, default: "")
 > The initial pose of the odometry. Format: "x y z roll pitch yaw".
 
 Данный вариант кажется мне более разумным и простым в реализации.  
-Для его тестирования необходимо публиковать еще одну трансформацию, окотрая будет находиться в нуле, иначе нельзя убедиться в том, что смещение произошло успешно.
+Для его тестирования необходимо публиковать еще одну трансформацию, которая будет находиться в нуле, иначе нельзя убедиться в том, что смещение произошло успешно.
 
-
-
+Скрипт для тестирования также имеется в репозитории:
+rgbd_mapping_with_initial_pose.launch
 
 
 
