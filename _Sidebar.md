@@ -1,7 +1,10 @@
- - Установка
-   - Установка ROS
-   - Установка RTAB-Map
-   - Установка необходимого для Kinect
- - Настройка
-   - Настройка окружения
-   - Использование CLion (и других IDE)
+ - Работа с ROS
+   - Установка
+      - Установка ROS
+      - [Установка пакетов](https://github.com/AR600Vision/Home/wiki/Установка-пакетов)
+    - Настройка
+      - [Настройка окружения](https://github.com/AR600Vision/Home/wiki/Настройка-окружения-ROS)
+      - [Использование CLion (и других IDE)](https://github.com/AR600Vision/Home/wiki/Использование-CLion-и-других-IDE)
+ - AR600_Vision
+    - [Трансформации](https://github.com/AR600Vision/Home/wiki/Transformations)
+    - [Запуск ROS](https://github.com/AR600Vision/Home/wiki/Запуск-ROS)
